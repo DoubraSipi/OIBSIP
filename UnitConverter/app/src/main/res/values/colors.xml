@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#0F766E</color>
+    <color name="primary_dark">#115E59</color>
+    <color name="primary_light">#CCFBF1</color>
+    <color name="accent">#F59E0B</color>
+    <color name="background">#F4F7F6</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="text_primary">#102A43</color>
+    <color name="text_secondary">#486581</color>
+    <color name="error">#B42318</color>
+    <color name="stroke">#D9E2EC</color>
+    <color name="ic_launcher_background">#002255</color>
+    <color name="brand_navy">#002255</color>
+    <color name="brand_teal">#228A92</color>
+    <color name="brand_teal_bright">#2DD4CF</color>
+    <color name="brand_ice">#E8F7F7</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="rate_live">#0F766E</color>
+    <color name="rate_cached">#92400E</color>
+    <color name="rate_manual">#1E40AF</color>
+</resources>

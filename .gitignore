@@ -1,0 +1,29 @@
+# Gradle and Android build outputs
+.gradle/
+**/.gradle/
+build/
+**/build/
+**/out/
+
+# Local Android SDK configuration
+local.properties
+**/local.properties
+
+# IDE metadata
+.idea/
+*.iml
+.vscode/
+
+# Signing keys and secrets
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
+local-secrets.properties
+
+# Generated files and temporary data
+*.class
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

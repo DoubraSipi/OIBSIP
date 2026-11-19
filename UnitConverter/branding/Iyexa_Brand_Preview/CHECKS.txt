@@ -1,0 +1,192 @@
+Iyexa branding preview validation
+=================================
+
+[source]
+  PASS source dimensions 1200x896
+  PASS source JPEG has no alpha
+  PASS source hash unchanged
+  measured teal from generator: #228A92
+  extracted mark: 324x281; wordmark: 586x131
+
+[adaptive foreground + monochrome]
+  PASS mdpi foreground canvas 108px
+  PASS mdpi foreground has alpha
+  PASS mdpi foreground inside 32dp safe radius (max 31.95 <= 32.00)
+  PASS mdpi foreground uses ice/bright-teal palette
+  PASS mdpi monochrome canvas 108px
+  PASS mdpi monochrome has alpha
+  PASS mdpi monochrome inside 32dp safe radius (max 31.95 <= 32.00)
+  PASS mdpi monochrome is white-only
+  PASS hdpi foreground canvas 162px
+  PASS hdpi foreground has alpha
+  PASS hdpi foreground inside 32dp safe radius (max 48.21 <= 48.00)
+  PASS hdpi foreground uses ice/bright-teal palette
+  PASS hdpi monochrome canvas 162px
+  PASS hdpi monochrome has alpha
+  PASS hdpi monochrome inside 32dp safe radius (max 48.21 <= 48.00)
+  PASS hdpi monochrome is white-only
+  PASS xhdpi foreground canvas 216px
+  PASS xhdpi foreground has alpha
+  PASS xhdpi foreground inside 32dp safe radius (max 63.83 <= 64.00)
+  PASS xhdpi foreground uses ice/bright-teal palette
+  PASS xhdpi monochrome canvas 216px
+  PASS xhdpi monochrome has alpha
+  PASS xhdpi monochrome inside 32dp safe radius (max 63.83 <= 64.00)
+  PASS xhdpi monochrome is white-only
+  PASS xxhdpi foreground canvas 324px
+  PASS xxhdpi foreground has alpha
+  PASS xxhdpi foreground inside 32dp safe radius (max 95.72 <= 96.00)
+  PASS xxhdpi foreground uses ice/bright-teal palette
+  PASS xxhdpi monochrome canvas 324px
+  PASS xxhdpi monochrome has alpha
+  PASS xxhdpi monochrome inside 32dp safe radius (max 95.72 <= 96.00)
+  PASS xxhdpi monochrome is white-only
+  PASS xxxhdpi foreground canvas 432px
+  PASS xxxhdpi foreground has alpha
+  PASS xxxhdpi foreground inside 32dp safe radius (max 128.27 <= 128.00)
+  PASS xxxhdpi foreground uses ice/bright-teal palette
+  PASS xxxhdpi monochrome canvas 432px
+  PASS xxxhdpi monochrome has alpha
+  PASS xxxhdpi monochrome inside 32dp safe radius (max 128.27 <= 128.00)
+  PASS xxxhdpi monochrome is white-only
+
+[legacy launcher icons API 23-25]
+  PASS mdpi square 48px
+  PASS mdpi square has alpha
+  PASS mdpi square transparent corner
+  PASS mdpi square opaque centre
+  PASS mdpi square navy #002255 background
+  PASS mdpi square contains mark
+  PASS mdpi square mark not clipped
+  PASS mdpi round 48px
+  PASS mdpi round has alpha
+  PASS mdpi round transparent corner
+  PASS mdpi round opaque centre
+  PASS mdpi round navy #002255 background
+  PASS mdpi round contains mark
+  PASS mdpi round mark not clipped
+  PASS hdpi square 72px
+  PASS hdpi square has alpha
+  PASS hdpi square transparent corner
+  PASS hdpi square opaque centre
+  PASS hdpi square navy #002255 background
+  PASS hdpi square contains mark
+  PASS hdpi square mark not clipped
+  PASS hdpi round 72px
+  PASS hdpi round has alpha
+  PASS hdpi round transparent corner
+  PASS hdpi round opaque centre
+  PASS hdpi round navy #002255 background
+  PASS hdpi round contains mark
+  PASS hdpi round mark not clipped
+  PASS xhdpi square 96px
+  PASS xhdpi square has alpha
+  PASS xhdpi square transparent corner
+  PASS xhdpi square opaque centre
+  PASS xhdpi square navy #002255 background
+  PASS xhdpi square contains mark
+  PASS xhdpi square mark not clipped
+  PASS xhdpi round 96px
+  PASS xhdpi round has alpha
+  PASS xhdpi round transparent corner
+  PASS xhdpi round opaque centre
+  PASS xhdpi round navy #002255 background
+  PASS xhdpi round contains mark
+  PASS xhdpi round mark not clipped
+  PASS xxhdpi square 144px
+  PASS xxhdpi square has alpha
+  PASS xxhdpi square transparent corner
+  PASS xxhdpi square opaque centre
+  PASS xxhdpi square navy #002255 background
+  PASS xxhdpi square contains mark
+  PASS xxhdpi square mark not clipped
+  PASS xxhdpi round 144px
+  PASS xxhdpi round has alpha
+  PASS xxhdpi round transparent corner
+  PASS xxhdpi round opaque centre
+  PASS xxhdpi round navy #002255 background
+  PASS xxhdpi round contains mark
+  PASS xxhdpi round mark not clipped
+  PASS xxxhdpi square 192px
+  PASS xxxhdpi square has alpha
+  PASS xxxhdpi square transparent corner
+  PASS xxxhdpi square opaque centre
+  PASS xxxhdpi square navy #002255 background
+  PASS xxxhdpi square contains mark
+  PASS xxxhdpi square mark not clipped
+  192px square mark bbox: [47, 54, 144, 138], centre RGB #2DD4CF
+  PASS xxxhdpi round 192px
+  PASS xxxhdpi round has alpha
+  PASS xxxhdpi round transparent corner
+  PASS xxxhdpi round opaque centre
+  PASS xxxhdpi round navy #002255 background
+  PASS xxxhdpi round contains mark
+  PASS xxxhdpi round mark not clipped
+  192px round mark bbox: [47, 54, 144, 138], centre RGB #2DD4CF
+
+[in-app brand + splash assets]
+  PASS mdpi brand_mark width 40
+  PASS mdpi night brand_mark width 40
+  PASS mdpi wordmark 116x26
+  PASS mdpi night wordmark 116x26
+  PASS mdpi splash_mark width 120
+  PASS mdpi splash_wordmark 120x27
+  PASS mdpi wordmark has alpha
+  PASS mdpi night wordmark has alpha
+  PASS hdpi brand_mark width 60
+  PASS hdpi night brand_mark width 60
+  PASS hdpi wordmark 174x39
+  PASS hdpi night wordmark 174x39
+  PASS hdpi splash_mark width 180
+  PASS hdpi splash_wordmark 180x40
+  PASS hdpi wordmark has alpha
+  PASS hdpi night wordmark has alpha
+  PASS xhdpi brand_mark width 80
+  PASS xhdpi night brand_mark width 80
+  PASS xhdpi wordmark 233x52
+  PASS xhdpi night wordmark 233x52
+  PASS xhdpi splash_mark width 240
+  PASS xhdpi splash_wordmark 240x54
+  PASS xhdpi wordmark has alpha
+  PASS xhdpi night wordmark has alpha
+  PASS xxhdpi brand_mark width 120
+  PASS xxhdpi night brand_mark width 120
+  PASS xxhdpi wordmark 349x78
+  PASS xxhdpi night wordmark 349x78
+  PASS xxhdpi splash_mark width 360
+  PASS xxhdpi splash_wordmark 360x80
+  PASS xxhdpi wordmark has alpha
+  PASS xxhdpi night wordmark has alpha
+  PASS xxxhdpi brand_mark width 160
+  PASS xxxhdpi night brand_mark width 160
+  PASS xxxhdpi wordmark 465x104
+  PASS xxxhdpi night wordmark 465x104
+  PASS xxxhdpi splash_mark width 480
+  PASS xxxhdpi splash_wordmark 480x107
+  PASS xxxhdpi wordmark has alpha
+  PASS xxxhdpi night wordmark has alpha
+
+[visual previews]
+  PASS preview/preview.html
+  PASS preview/preview_contact_sheet.png
+  PASS preview/preview_launcher_masks.png
+  PASS preview/preview_launcher_512.png
+  PASS preview/preview_adaptive_layers.png
+  PASS preview/preview_legacy_icons.png
+  PASS preview/preview_lockup_light_dark.png
+  PASS preview/wordmark_boards.png
+  PASS preview/preview_splash.png
+  PASS preview/mark_original.png
+  PASS preview/mark_ondark.png
+  PASS preview/mark_on_white.png
+  PASS preview/mark_on_navy.png
+  PASS preview/wordmark_navy.png
+  PASS preview/wordmark_ice.png
+  PASS mask sheet 1536x512
+  PASS adaptive layer sheet 1080x420
+  PASS legacy sheet 1080x430
+  PASS lockup sheet 1400x720
+  PASS splash preview 720x1120
+  PASS contact sheet 1400x1180
+
+RESULT: ALL CHECKS PASSED
