@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <TextView
+            android:id="@+id/textGoalEditorTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/goal_new"
+            style="@style/TextAppearance.ETO.Heading" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xl"
+            android:background="@drawable/bg_card"
+            android:elevation="3dp"
+            android:orientation="vertical"
+            android:padding="@dimen/card_padding">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/goal_title"
+                style="@style/TextAppearance.ETO.Label" />
+
+            <EditText
+                android:id="@+id/editGoalTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:background="@drawable/bg_input"
+                android:hint="@string/goal_title"
+                android:imeOptions="actionNext"
+                android:inputType="textCapSentences"
+                android:maxLines="1"
+                android:padding="@dimen/control_padding"
+                style="@style/TextAppearance.ETO.Input" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="@string/goal_description"
+                style="@style/TextAppearance.ETO.Label" />
+
+            <EditText
+                android:id="@+id/editGoalDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:background="@drawable/bg_input"
+                android:gravity="top"
+                android:hint="@string/goal_description"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minLines="3"
+                android:padding="@dimen/control_padding"
+                style="@style/TextAppearance.ETO.Input" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="@string/goal_category"
+                style="@style/TextAppearance.ETO.Label" />
+
+            <Spinner
+                android:id="@+id/spinnerGoalCategory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:background="@drawable/bg_input"
+                android:entries="@array/goal_categories"
+                android:minHeight="@dimen/touch_target" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="@string/goal_status"
+                style="@style/TextAppearance.ETO.Label" />
+
+            <Spinner
+                android:id="@+id/spinnerGoalStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:background="@drawable/bg_input"
+                android:entries="@array/goal_statuses"
+                android:minHeight="@dimen/touch_target" />
+
+            <Button
+                android:id="@+id/buttonGoalStart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:background="@drawable/bg_button_secondary"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/goal_pick_start"
+                android:textAllCaps="false"
+                android:textColor="@color/accent"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/textGoalStart"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:text="@string/goal_no_dates"
+                android:textColor="@color/textSecondary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/buttonGoalDeadline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_button_secondary"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/goal_pick_deadline"
+                android:textAllCaps="false"
+                android:textColor="@color/accent"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/textGoalDeadline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:text="@string/goal_no_dates"
+                android:textColor="@color/textSecondary"
+                android:textSize="13sp" />
+
+            <include layout="@layout/reminder_picker" />
+
+            <TextView
+                android:id="@+id/textGoalError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_error"
+                android:padding="@dimen/control_padding"
+                android:textColor="@color/error"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/buttonSaveGoal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xl"
+                android:background="@drawable/bg_button_primary"
+                android:minHeight="52dp"
+                android:text="@string/save_task"
+                android:textAllCaps="false"
+                android:textColor="@color/textOnViolet"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textGoalEditorBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:clickable="true"
+            android:focusable="true"
+            android:minHeight="@dimen/touch_target"
+            android:text="@string/back_to_welcome"
+            android:textColor="@color/textSecondary"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+</ScrollView>

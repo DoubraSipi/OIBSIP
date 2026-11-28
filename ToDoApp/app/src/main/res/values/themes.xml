@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ETO: plan, organise, achieve. -->
+    <style name="Theme.ETO" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorPrimaryDark">@color/primaryDark</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:statusBarColor">@color/primary</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Brief brand moment before the welcome screen. -->
+    <style name="Theme.ETO.Splash" parent="Theme.ETO">
+        <item name="android:windowBackground">@drawable/bg_splash</item>
+        <item name="android:statusBarColor">@color/primaryDark</item>
+        <item name="android:navigationBarColor">@color/primaryDark</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Shared typography. Fonts are system sans-serif; no new dependencies. -->
+    <style name="TextAppearance.ETO.Hero" parent="@android:style/TextAppearance.Material">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/textPrimary</item>
+    </style>
+
+    <style name="TextAppearance.ETO.Heading" parent="@android:style/TextAppearance.Material">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/textPrimary</item>
+    </style>
+
+    <style name="TextAppearance.ETO.Title" parent="@android:style/TextAppearance.Material">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/textPrimary</item>
+    </style>
+
+    <style name="TextAppearance.ETO.Subtitle" parent="@android:style/TextAppearance.Material">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/textSecondary</item>
+    </style>
+
+    <style name="TextAppearance.ETO.Label" parent="@android:style/TextAppearance.Material">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/textPrimary</item>
+    </style>
+
+    <style name="TextAppearance.ETO.Input" parent="@android:style/TextAppearance.Material">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/textPrimary</item>
+    </style>
+
+    <style name="TextAppearance.ETO.Body" parent="@android:style/TextAppearance.Material">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/textPrimary</item>
+    </style>
+
+    <style name="TextAppearance.ETO.Caption" parent="@android:style/TextAppearance.Material">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/textSecondary</item>
+    </style>
+
+</resources>

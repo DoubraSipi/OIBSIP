@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding">
+
+        <TextView
+            android:id="@+id/textPlanEditorTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/plan_new"
+            style="@style/TextAppearance.ETO.Heading" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xl"
+            android:background="@drawable/bg_card"
+            android:elevation="3dp"
+            android:orientation="vertical"
+            android:padding="@dimen/card_padding">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/plan_title"
+                style="@style/TextAppearance.ETO.Label" />
+
+            <EditText
+                android:id="@+id/editPlanTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:background="@drawable/bg_input"
+                android:hint="@string/plan_title"
+                android:inputType="textCapSentences"
+                android:maxLines="1"
+                android:padding="@dimen/control_padding"
+                style="@style/TextAppearance.ETO.Input" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="@string/plan_objective"
+                style="@style/TextAppearance.ETO.Label" />
+
+            <EditText
+                android:id="@+id/editPlanObjective"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:background="@drawable/bg_input"
+                android:hint="@string/plan_objective"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minLines="2"
+                android:padding="@dimen/control_padding"
+                style="@style/TextAppearance.ETO.Input" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:text="@string/plan_description"
+                style="@style/TextAppearance.ETO.Label" />
+
+            <EditText
+                android:id="@+id/editPlanDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:background="@drawable/bg_input"
+                android:hint="@string/plan_description"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minLines="2"
+                android:padding="@dimen/control_padding"
+                style="@style/TextAppearance.ETO.Input" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:text="@string/plan_type"
+                style="@style/TextAppearance.ETO.Label" />
+
+            <Spinner
+                android:id="@+id/spinnerPlanType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:background="@drawable/bg_input"
+                android:entries="@array/plan_types"
+                android:minHeight="@dimen/touch_target" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:text="@string/plan_priority"
+                style="@style/TextAppearance.ETO.Label" />
+
+            <Spinner
+                android:id="@+id/spinnerPlanPriority"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:background="@drawable/bg_input"
+                android:entries="@array/plan_priorities"
+                android:minHeight="@dimen/touch_target" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:text="@string/plan_goal"
+                style="@style/TextAppearance.ETO.Label" />
+
+            <Spinner
+                android:id="@+id/spinnerPlanGoal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_sm"
+                android:background="@drawable/bg_input"
+                android:minHeight="@dimen/touch_target" />
+
+            <Button
+                android:id="@+id/buttonPlanStart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:background="@drawable/bg_button_secondary"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/plan_pick_start"
+                android:textAllCaps="false"
+                android:textColor="@color/accent"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/textPlanStart"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:text="@string/goal_no_dates"
+                android:textColor="@color/textSecondary"
+                android:textSize="13sp" />
+
+            <Button
+                android:id="@+id/buttonPlanEnd"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_button_secondary"
+                android:minHeight="@dimen/touch_target"
+                android:text="@string/plan_pick_end"
+                android:textAllCaps="false"
+                android:textColor="@color/accent"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/textPlanEnd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:text="@string/goal_no_dates"
+                android:textColor="@color/textSecondary"
+                android:textSize="13sp" />
+
+            <include layout="@layout/reminder_picker" />
+
+            <TextView
+                android:id="@+id/textPlanError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_md"
+                android:background="@drawable/bg_error"
+                android:padding="@dimen/control_padding"
+                android:textColor="@color/error"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/buttonSavePlan"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_lg"
+                android:background="@drawable/bg_button_primary"
+                android:minHeight="52dp"
+                android:text="@string/save_task"
+                android:textAllCaps="false"
+                android:textColor="@color/textOnViolet"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/textPlanEditorBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="@dimen/touch_target"
+            android:text="@string/back_to_welcome"
+            android:textColor="@color/textSecondary"
+            android:textSize="14sp" />
+
+    </LinearLayout>
+
+</ScrollView>

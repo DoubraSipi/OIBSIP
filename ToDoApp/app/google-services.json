@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "748926976154",
+    "project_id": "oibsip-todoapp-10847",
+    "storage_bucket": "oibsip-todoapp-10847.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:748926976154:android:627a7f10904caeaa561f23",
+        "android_client_info": {
+          "package_name": "com.oibsip.todoapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "748926976154-an371cqcbpj08tpghffdkugstm2cq6lg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.oibsip.todoapp",
+            "certificate_hash": "660b925b9567dd6380875d2a9beb72fa69187ab2"
+          }
+        },
+        {
+          "client_id": "748926976154-8jssvp8119hk1p2lpc2cpmvmqs9s99op.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDroK-4qXz2D_0Z6bgDOXgNLA9icxlZ1BY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "748926976154-8jssvp8119hk1p2lpc2cpmvmqs9s99op.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

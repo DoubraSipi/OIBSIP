@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="priorities">
+        <item>@string/priority_low</item>
+        <item>@string/priority_medium</item>
+        <item>@string/priority_high</item>
+        <item>@string/priority_urgent</item>
+    </string-array>
+    <string-array name="sort_options">
+        <item>@string/sort_created</item>
+        <item>@string/sort_due</item>
+        <item>@string/sort_priority</item>
+    </string-array>
+    <string-array name="goal_statuses">
+        <item>@string/goal_status_not_started</item>
+        <item>@string/goal_status_in_progress</item>
+        <item>@string/goal_status_completed</item>
+        <item>@string/goal_status_on_hold</item>
+    </string-array>
+    <string-array name="task_statuses">
+        <item>@string/task_status_pending</item>
+        <item>@string/task_status_in_progress</item>
+        <item>@string/task_status_completed</item>
+    </string-array>
+    <string-array name="plan_types">
+        <item>@string/plan_type_daily</item>
+        <item>@string/plan_type_weekly</item>
+        <item>@string/plan_type_monthly</item>
+        <item>@string/plan_type_long_term</item>
+        <item>@string/plan_type_custom</item>
+    </string-array>
+    <string-array name="plan_priorities">
+        <item>@string/priority_low</item>
+        <item>@string/priority_medium</item>
+        <item>@string/priority_high</item>
+        <item>@string/priority_urgent</item>
+    </string-array>
+    <string-array name="plan_filters">
+        <item>@string/plan_filter_active</item>
+        <item>@string/plan_filter_upcoming</item>
+        <item>@string/plan_filter_completed</item>
+        <item>@string/plan_filter_all</item>
+    </string-array>
+    <string-array name="goal_categories">
+        <item>@string/goal_category_personal</item>
+        <item>@string/goal_category_academic</item>
+        <item>@string/goal_category_career</item>
+        <item>@string/goal_category_financial</item>
+        <item>@string/goal_category_health</item>
+        <item>@string/goal_category_learning</item>
+        <item>@string/goal_category_business</item>
+        <item>@string/goal_category_other</item>
+    </string-array>
+</resources>

@@ -1,0 +1,70 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ETO has no shared or unauthenticated documents. Every record is addressed by the
+    // signed-in UID in the path and carries that same UID in its document body.
+
+    function isSignedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function isReadOrDelete() {
+      return request.method in ['get', 'list', 'delete'];
+    }
+
+    function validUserDoc(uid) {
+      return isReadOrDelete()
+        || (request.resource.data.keys().hasAll(['uid'])
+            && request.resource.data.uid == uid
+            && (request.method == 'create'
+                || !('uid' in resource.data)
+                || resource.data.uid == uid));
+    }
+
+    function validChildDoc(docId, uid) {
+      return isReadOrDelete()
+        || (request.resource.data.keys().hasAll(['id', 'uid'])
+            && request.resource.data.id == docId
+            && request.resource.data.uid == uid
+            && (request.method == 'create'
+                || !('id' in resource.data)
+                || resource.data.id == docId)
+            && (request.method == 'create'
+                || !('uid' in resource.data)
+                || resource.data.uid == uid));
+    }
+
+    match /users/{uid} {
+      allow read, write: if isSignedInAs(uid) && validUserDoc(uid);
+
+      match /tasks/{docId} {
+        allow read, write: if isSignedInAs(uid) && validChildDoc(docId, uid);
+      }
+
+      match /goals/{docId} {
+        allow read, write: if isSignedInAs(uid) && validChildDoc(docId, uid);
+      }
+
+      match /targets/{docId} {
+        allow read, write: if isSignedInAs(uid) && validChildDoc(docId, uid);
+      }
+
+      match /milestones/{docId} {
+        allow read, write: if isSignedInAs(uid) && validChildDoc(docId, uid);
+      }
+
+      match /plans/{docId} {
+        allow read, write: if isSignedInAs(uid) && validChildDoc(docId, uid);
+      }
+
+      match /planSteps/{docId} {
+        allow read, write: if isSignedInAs(uid) && validChildDoc(docId, uid);
+      }
+
+      match /notes/{docId} {
+        allow read, write: if isSignedInAs(uid) && validChildDoc(docId, uid);
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ETO brand: deep indigo to violet -->
+    <color name="primary">#FF2E1A5B</color>
+    <color name="primaryDark">#FF1B0E3D</color>
+    <color name="accent">#FF7C3AED</color>
+    <color name="accentDark">#FF6322CC</color>
+    <color name="accentSoft">#FFF2EBFD</color>
+    <color name="accentSoftPressed">#FFE4D9FC</color>
+
+    <!-- Surfaces -->
+    <color name="background">#FFF7F7FB</color>
+    <color name="surface">#FFFFFFFF</color>
+    <color name="border">#FFE4E7EC</color>
+    <color name="inputBorder">#FFD0D5DD</color>
+
+    <!-- Text -->
+    <color name="textPrimary">#FF111827</color>
+    <color name="textSecondary">#FF667085</color>
+    <color name="textOnViolet">#FFFFFFFF</color>
+    <color name="textOnHero">#FFFFFFFF</color>
+
+    <!-- Translucent logo panel over the indigo/violet hero -->
+    <color name="logoPanelFill">#33FFFFFF</color>
+    <color name="logoPanelStroke">#66FFFFFF</color>
+
+    <!-- Feedback -->
+    <color name="error">#FFD92D20</color>
+    <color name="errorBackground">#FFFEF3F2</color>
+    <color name="success">#FF067647</color>
+    <color name="successBackground">#FFECFDF3</color>
+
+    <!-- Kept for compatibility with the original starter theme -->
+    <color name="purple_500">@color/accent</color>
+</resources>

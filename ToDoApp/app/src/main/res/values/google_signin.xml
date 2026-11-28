@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Intentionally empty. The Firebase Web OAuth client ID must come from the
+      Firebase Console (Authentication > Sign-in method > Google) after the
+      debug SHA-1 is registered. It is never invented or hardcoded here.
+      When available, copy it from the updated google-services.json OAuth
+      client of type 3 into this value.
+    -->
+    <string name="google_web_client_id">748926976154-8jssvp8119hk1p2lpc2cpmvmqs9s99op.apps.googleusercontent.com</string>
+</resources>
