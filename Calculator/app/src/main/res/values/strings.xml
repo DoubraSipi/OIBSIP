@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Calculator</string>
+
+    <string name="result_placeholder">0</string>
+
+    <string name="error_divide_by_zero">Cannot divide by zero</string>
+    <string name="error_number_too_large">Number is too large</string>
+    <string name="error_invalid_expression">Invalid expression</string>
+
+    <string name="history_title">History</string>
+    <string name="history_empty_title">No calculations yet</string>
+    <string name="history_empty_subtitle">Completed calculations will appear here. Tap one to reuse its result.</string>
+    <string name="clear_history">Clear history</string>
+    <string name="clear_history_confirmation">Remove all saved calculations? This cannot be undone.</string>
+    <string name="clear">Clear</string>
+    <string name="back">Back</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_appearance_subtitle">Choose how the calculator looks.</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_history">History</string>
+    <string name="settings_history_empty">No saved calculations.</string>
+    <plurals name="settings_history_count">
+        <item quantity="one">%d saved calculation</item>
+        <item quantity="other">%d saved calculations</item>
+    </plurals>
+    <string name="settings_clear_history">Clear saved calculations</string>
+    <string name="history_cleared">History cleared</string>
+
+    <string name="open_history">Open calculation history</string>
+    <string name="open_settings">Open settings</string>
+    <string name="delete">Delete</string>
+
+    <string name="key_clear">AC</string>
+    <string name="key_plus_minus">±</string>
+    <string name="key_percent">%</string>
+    <string name="key_divide">÷</string>
+    <string name="key_multiply">×</string>
+    <string name="key_subtract">−</string>
+    <string name="key_add">+</string>
+    <string name="key_equals">=</string>
+    <string name="key_decimal">.</string>
+    <string name="key_0">0</string>
+    <string name="key_1">1</string>
+    <string name="key_2">2</string>
+    <string name="key_3">3</string>
+    <string name="key_4">4</string>
+    <string name="key_5">5</string>
+    <string name="key_6">6</string>
+    <string name="key_7">7</string>
+    <string name="key_8">8</string>
+    <string name="key_9">9</string>
+</resources>

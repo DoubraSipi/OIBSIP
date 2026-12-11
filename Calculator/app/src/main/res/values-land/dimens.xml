@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="display_padding">16dp</dimen>
+    <dimen name="keypad_top_margin">0dp</dimen>
+    <dimen name="key_margin">4dp</dimen>
+    <dimen name="key_height">56dp</dimen>
+    <dimen name="key_text_size">20sp</dimen>
+    <dimen name="key_text_size_operator">22sp</dimen>
+    <dimen name="expression_text_size">22sp</dimen>
+    <dimen name="result_text_size">34sp</dimen>
+</resources>

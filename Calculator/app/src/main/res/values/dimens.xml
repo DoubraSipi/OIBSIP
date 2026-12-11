@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">20dp</dimen>
+    <dimen name="display_padding">20dp</dimen>
+    <dimen name="display_corner_radius">24dp</dimen>
+    <dimen name="keypad_top_margin">16dp</dimen>
+    <dimen name="key_margin">6dp</dimen>
+    <dimen name="key_height">72dp</dimen>
+    <dimen name="key_corner_radius">20dp</dimen>
+    <dimen name="key_text_size">24sp</dimen>
+    <dimen name="key_text_size_operator">26sp</dimen>
+    <dimen name="expression_text_size">28sp</dimen>
+    <dimen name="result_text_size">44sp</dimen>
+    <dimen name="header_icon_size">48dp</dimen>
+</resources>
