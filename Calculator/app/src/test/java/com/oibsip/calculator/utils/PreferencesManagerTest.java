@@ -74,6 +74,38 @@ public class PreferencesManagerTest {
         assertEquals(PreferencesManager.THEME_SYSTEM, new PreferencesManager(store).getThemeMode());
     }
 
+    @Test
+    public void angleModeDefaultsToDegreesAndNormalizesUnknownValues() {
+        PreferencesManager preferences = new PreferencesManager(store);
+
+        assertEquals(PreferencesManager.ANGLE_DEG, preferences.getAngleMode());
+        assertEquals(PreferencesManager.ANGLE_DEG,
+                PreferencesManager.normalizeAngleMode("garbage"));
+        assertEquals(PreferencesManager.ANGLE_RAD,
+                PreferencesManager.normalizeAngleMode(PreferencesManager.ANGLE_RAD));
+    }
+
+    @Test
+    public void persistsAngleModeAcrossInstances() {
+        new PreferencesManager(store).setAngleMode(PreferencesManager.ANGLE_RAD);
+
+        assertEquals(PreferencesManager.ANGLE_RAD, new PreferencesManager(store).getAngleMode());
+    }
+
+    @Test
+    public void portraitScientificModeDefaultsToBasicAndPersists() {
+        PreferencesManager preferences = new PreferencesManager(store);
+        assertEquals(PreferencesManager.MODE_BASIC, preferences.getPortraitScientificMode());
+
+        preferences.setPortraitScientificMode(PreferencesManager.MODE_SCIENTIFIC);
+        assertEquals(PreferencesManager.MODE_SCIENTIFIC, preferences.getPortraitScientificMode());
+        assertEquals(PreferencesManager.MODE_SCIENTIFIC,
+                store.values.get(PreferencesManager.KEY_PORTRAIT_SCIENTIFIC_MODE));
+
+        preferences.setPortraitScientificMode("unsupported");
+        assertEquals(PreferencesManager.MODE_BASIC, preferences.getPortraitScientificMode());
+    }
+
     private static final class InMemoryPreferenceStore
             implements PreferencesManager.PreferenceStore {
 

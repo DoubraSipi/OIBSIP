@@ -1,32 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary">#2563EB</color>
+    <!-- CalcNow brand palette, sampled from CalcNow.jpg -->
+    <color name="primary">#6424EC</color>
     <color name="on_primary">#FFFFFF</color>
-    <color name="primary_container">#DBEAFE</color>
-    <color name="on_primary_container">#1E3A8A</color>
+    <color name="primary_container">#EDE9FE</color>
+    <color name="on_primary_container">#3B0764</color>
 
-    <color name="secondary">#F59E0B</color>
-    <color name="on_secondary">#1F2937</color>
+    <color name="secondary">#5B21B6</color>
+    <color name="on_secondary">#FFFFFF</color>
 
-    <color name="background">#F8FAFC</color>
+    <color name="background">#F8F7FC</color>
     <color name="surface">#FFFFFF</color>
-    <color name="on_surface">#0F172A</color>
-    <color name="surface_variant">#F1F5F9</color>
-    <color name="on_surface_variant">#475569</color>
-    <color name="outline">#CBD5E1</color>
+    <color name="on_surface">#141434</color>
+    <color name="surface_variant">#EDE9FE</color>
+    <color name="on_surface_variant">#5B5570</color>
+    <color name="outline">#D8D3EA</color>
 
-    <color name="text_primary">#0F172A</color>
-    <color name="text_secondary">#475569</color>
+    <color name="text_primary">#141434</color>
+    <color name="text_secondary">#5B5570</color>
 
-    <color name="key_background">#F1F5F9</color>
-    <color name="key_text">#0F172A</color>
-    <color name="operator_background">#DBEAFE</color>
-    <color name="operator_text">#1D4ED8</color>
-    <color name="equals_background">#2563EB</color>
+    <color name="key_background">#F2EFFB</color>
+    <color name="key_text">#141434</color>
+    <color name="operator_background">#E4D8FF</color>
+    <color name="operator_text">#4C1D95</color>
+    <color name="equals_background">#6424EC</color>
     <color name="equals_text">#FFFFFF</color>
 
-    <color name="error">#DC2626</color>
+    <color name="error">#B3261E</color>
     <color name="on_error">#FFFFFF</color>
-
-    <color name="ic_launcher_background">#1D4ED8</color>
 </resources>

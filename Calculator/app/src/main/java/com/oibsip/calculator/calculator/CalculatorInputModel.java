@@ -6,8 +6,12 @@ import java.math.BigDecimal;
  * Holds the calculator's editable state and applies keypad input rules.
  *
  * <p>The model is platform-independent so the interaction rules can be unit-tested on the JVM.
- * Display expressions use the characters {@code +}, {@code −}, {@code ×}, {@code ÷}, and
- * {@code .}; the parser accepts those as well as ASCII operators.
+ * Display expressions use the characters {@code +}, {@code −}, {@code ×}, {@code ÷}, {@code ^},
+ * {@code !}, {@code %}, {@code π} and {@code .}; the parser accepts those as well as ASCII
+ * operators. Scientific notation uses an uppercase {@code E} (for example {@code 2.5E−4}).
+ *
+ * <p>Implicit multiplication is not part of the expression grammar. When a function, constant or
+ * opening parenthesis is inserted after a value, the model writes an explicit {@code ×}.
  */
 public final class CalculatorInputModel {
 
@@ -17,12 +21,23 @@ public final class CalculatorInputModel {
     public static final char DIVIDE = '\u00F7';
     public static final char DECIMAL = '.';
     public static final char PERCENT = '%';
+    public static final char POWER = '^';
+    public static final char FACTORIAL = '!';
+    public static final char EXPONENT = 'E';
+    public static final char PI = '\u03C0';
+    public static final char EULER = 'e';
 
     private static final char OPEN_PARENTHESIS = '(';
     private static final char CLOSE_PARENTHESIS = ')';
 
+    /** Longest names first so {@code asin(} is removed as one token before {@code sin(}. */
+    private static final String[] FUNCTION_NAMES = {
+            "asin", "acos", "atan", "sqrt", "sin", "cos", "tan", "log", "ln"
+    };
+
     private final CalculatorEngine engine = new CalculatorEngine();
 
+    private AngleMode angleMode = AngleMode.DEG;
     private String expression = "";
     private String previewText = "0";
     private boolean evaluated = false;
@@ -45,6 +60,25 @@ public final class CalculatorInputModel {
         return error;
     }
 
+    public AngleMode getAngleMode() {
+        return angleMode;
+    }
+
+    /**
+     * Changes the angle mode and refreshes an unevaluated preview. An evaluated result and an
+     * active error are left untouched until the next interaction.
+     */
+    public void setAngleMode(AngleMode mode) {
+        AngleMode normalized = mode == null ? AngleMode.DEG : mode;
+        if (angleMode == normalized) {
+            return;
+        }
+        angleMode = normalized;
+        if (!evaluated && error == null && !expression.isEmpty()) {
+            refreshPreview();
+        }
+    }
+
     /**
      * Returns the last evaluated value as a plain, parser-friendly string, or {@code null}.
      */
@@ -61,7 +95,8 @@ public final class CalculatorInputModel {
         }
 
         char last = lastChar();
-        if (last == PERCENT || last == CLOSE_PARENTHESIS) {
+        if (last == PERCENT || last == CLOSE_PARENTHESIS || last == FACTORIAL
+                || last == PI || last == EULER) {
             return;
         }
 
@@ -86,6 +121,9 @@ public final class CalculatorInputModel {
         if (error != null || evaluated) {
             reset();
         }
+        if (isInsideExponent()) {
+            return;
+        }
 
         if (expression.isEmpty()) {
             expression = "0.";
@@ -94,7 +132,8 @@ public final class CalculatorInputModel {
         }
 
         char last = lastChar();
-        if (last == PERCENT || last == CLOSE_PARENTHESIS) {
+        if (last == PERCENT || last == CLOSE_PARENTHESIS || last == FACTORIAL
+                || last == PI || last == EULER) {
             return;
         }
 
@@ -105,7 +144,7 @@ public final class CalculatorInputModel {
 
         if (isDigit(last) || last == DECIMAL) {
             expression = expression + DECIMAL;
-        } else if (isOperator(last) || last == OPEN_PARENTHESIS) {
+        } else if (isOperator(last) || last == OPEN_PARENTHESIS || last == POWER) {
             expression = expression + "0.";
         } else {
             return;
@@ -133,6 +172,15 @@ public final class CalculatorInputModel {
             if (normalized == SUBTRACT) {
                 expression = String.valueOf(SUBTRACT);
                 previewText = "0";
+            }
+            return;
+        }
+
+        if (isExponentSignContext()) {
+            if (normalized == ADD || normalized == SUBTRACT) {
+                int exponentIndex = expression.lastIndexOf(EXPONENT);
+                expression = expression.substring(0, exponentIndex + 1) + normalized;
+                refreshPreview();
             }
             return;
         }
@@ -182,13 +230,13 @@ public final class CalculatorInputModel {
             return;
         }
 
-        if (expression.isEmpty()) {
+        if (expression.isEmpty() || isExponentSignContext()) {
             return;
         }
 
         char last = lastChar();
-        if (last == PERCENT || last == CLOSE_PARENTHESIS || isOperator(last)
-                || last == OPEN_PARENTHESIS) {
+        if (last == PERCENT || last == OPEN_PARENTHESIS || isOperator(last)
+                || last == POWER || last == EXPONENT) {
             return;
         }
 
@@ -199,8 +247,208 @@ public final class CalculatorInputModel {
         refreshPreview();
     }
 
+    public void insertFunction(String name) {
+        if (!isFunctionName(name)) {
+            throw new IllegalArgumentException("name");
+        }
+        if (error != null || evaluated) {
+            reset();
+        }
+        if (isExponentSignContext()) {
+            return;
+        }
+        appendMultiplicationIfNeeded();
+        expression = expression + name + OPEN_PARENTHESIS;
+        refreshPreview();
+    }
+
+    public void insertConstant(char constant) {
+        if (constant != PI && constant != EULER) {
+            throw new IllegalArgumentException("constant");
+        }
+        if (error != null || evaluated) {
+            reset();
+        }
+        if (isExponentSignContext()) {
+            return;
+        }
+        appendMultiplicationIfNeeded();
+        expression = expression + constant;
+        refreshPreview();
+    }
+
+    public void inputOpenParenthesis() {
+        if (error != null || evaluated) {
+            reset();
+        }
+        if (isExponentSignContext()) {
+            return;
+        }
+        appendMultiplicationIfNeeded();
+        expression = expression + OPEN_PARENTHESIS;
+        refreshPreview();
+    }
+
+    public void inputCloseParenthesis() {
+        if (error != null || evaluated || expression.isEmpty() || isExponentSignContext()) {
+            return;
+        }
+
+        char last = lastChar();
+        if (last == DECIMAL) {
+            expression = expression + "0";
+        } else if (!isValueEnd(lastChar())) {
+            return;
+        }
+
+        if (openParenthesisCount() <= 0) {
+            return;
+        }
+        expression = expression + CLOSE_PARENTHESIS;
+        refreshPreview();
+    }
+
+    public void inputPower() {
+        if (error != null) {
+            return;
+        }
+
+        if (evaluated) {
+            if (lastValue == null) {
+                return;
+            }
+            expression = toExpressionOperand(lastValue) + POWER;
+            evaluated = false;
+            refreshPreview();
+            return;
+        }
+
+        if (expression.isEmpty() || isExponentSignContext() || !canEndValue()) {
+            return;
+        }
+        normalizeTrailingDecimal();
+        expression = expression + POWER;
+        refreshPreview();
+    }
+
+    public void inputFactorial() {
+        if (error != null) {
+            return;
+        }
+
+        if (evaluated) {
+            if (lastValue == null) {
+                return;
+            }
+            expression = toExpressionOperand(lastValue) + FACTORIAL;
+            evaluated = false;
+            refreshPreview();
+            return;
+        }
+
+        if (expression.isEmpty() || isExponentSignContext()) {
+            return;
+        }
+        char last = lastChar();
+        if (last == FACTORIAL || !isValueEnd(last)) {
+            return;
+        }
+        normalizeTrailingDecimal();
+        expression = expression + FACTORIAL;
+        refreshPreview();
+    }
+
     /**
-     * Toggles the sign of the trailing number, or of the displayed result after {@code =}.
+     * Applies the x² key: appends {@code ^2} to the current value, or squares the displayed result.
+     */
+    public void inputSquare() {
+        if (error != null) {
+            return;
+        }
+
+        if (evaluated) {
+            if (lastValue == null) {
+                return;
+            }
+            expression = toExpressionOperand(lastValue) + POWER + "2";
+            evaluated = false;
+            refreshPreview();
+            return;
+        }
+
+        if (expression.isEmpty() || isExponentSignContext() || !canEndValue()) {
+            return;
+        }
+        normalizeTrailingDecimal();
+        expression = expression + POWER + "2";
+        refreshPreview();
+    }
+
+    /**
+     * Applies the 1/x key. A trailing numeric literal is wrapped as {@code 1÷(5)}; otherwise the
+     * reciprocal is started as the next operand, for example {@code 2+} becomes {@code 2+1÷(}.
+     */
+    public void insertReciprocal() {
+        if (error != null) {
+            return;
+        }
+
+        if (evaluated) {
+            reset();
+        }
+        if (isExponentSignContext()) {
+            return;
+        }
+
+        if (expression.isEmpty()) {
+            expression = "1" + DIVIDE + OPEN_PARENTHESIS;
+            refreshPreview();
+            return;
+        }
+
+        char last = lastChar();
+        if (isDigit(last) || last == DECIMAL) {
+            normalizeTrailingDecimal();
+            int numberStart = trailingNumberStart(expression);
+            String number = expression.substring(numberStart);
+            expression = expression.substring(0, numberStart)
+                    + "1" + DIVIDE + OPEN_PARENTHESIS + number + CLOSE_PARENTHESIS;
+            refreshPreview();
+            return;
+        }
+
+        if (isOperator(last) || last == OPEN_PARENTHESIS || last == POWER) {
+            expression = expression + "1" + DIVIDE + OPEN_PARENTHESIS;
+            refreshPreview();
+        }
+    }
+
+    public void inputScientificNotation() {
+        if (error != null || evaluated) {
+            reset();
+        }
+        if (expression.isEmpty() || isInsideExponent()) {
+            return;
+        }
+
+        char last = lastChar();
+        if (last == DECIMAL) {
+            expression = expression + "0";
+        } else if (!isDigit(last)) {
+            return;
+        }
+
+        int numberStart = trailingNumberStart(expression);
+        if (numberStart >= expression.length()
+                || expression.substring(numberStart).indexOf(EXPONENT) >= 0) {
+            return;
+        }
+        expression = expression + EXPONENT;
+        refreshPreview();
+    }
+
+    /**
+     * Toggles the sign of the trailing number, constant, exponent or displayed result.
      */
     public void toggleSign() {
         if (error != null) {
@@ -223,7 +471,29 @@ public final class CalculatorInputModel {
             return;
         }
 
+        if (isInsideExponent()) {
+            toggleExponentSign();
+            refreshPreview();
+            return;
+        }
+
         char last = lastChar();
+        if (last == PI || last == EULER) {
+            toggleTrailingConstantSign();
+            refreshPreview();
+            return;
+        }
+
+        if (last == POWER) {
+            expression = expression + SUBTRACT;
+            refreshPreview();
+            return;
+        }
+
+        if (last == FACTORIAL) {
+            return;
+        }
+
         if (isOperator(last)) {
             if (last == SUBTRACT) {
                 if (expression.length() == 1) {
@@ -231,7 +501,8 @@ public final class CalculatorInputModel {
                     previewText = "0";
                     return;
                 }
-                if (isOperator(expression.charAt(expression.length() - 2))) {
+                char previous = expression.charAt(expression.length() - 2);
+                if (isOperator(previous) || previous == POWER) {
                     expression = expression.substring(0, expression.length() - 1);
                     refreshPreview();
                     return;
@@ -270,7 +541,7 @@ public final class CalculatorInputModel {
         error = null;
         evaluated = false;
         lastValue = null;
-        expression = expression.substring(0, expression.length() - 1);
+        expression = removeTrailingToken(expression);
         refreshPreview();
     }
 
@@ -293,7 +564,7 @@ public final class CalculatorInputModel {
             String candidate = expression.endsWith(String.valueOf(DECIMAL))
                     ? expression.substring(0, expression.length() - 1)
                     : expression;
-            BigDecimal value = engine.evaluate(candidate);
+            BigDecimal value = engine.evaluate(candidate, angleMode);
             error = null;
             lastValue = value;
             previewText = NumberFormatter.format(value);
@@ -331,7 +602,14 @@ public final class CalculatorInputModel {
     }
 
     public void restoreState(String expression, boolean evaluated, String lastValuePlainText,
-            CalculationException.Reason error) {        this.expression = expression == null ? "" : expression;
+            CalculationException.Reason error) {
+        restoreState(expression, evaluated, lastValuePlainText, error, angleMode);
+    }
+
+    public void restoreState(String expression, boolean evaluated, String lastValuePlainText,
+            CalculationException.Reason error, AngleMode angleMode) {
+        this.angleMode = angleMode == null ? AngleMode.DEG : angleMode;
+        this.expression = expression == null ? "" : expression;
         this.evaluated = evaluated;
         this.error = error;
         this.lastValue = parseLastValue(lastValuePlainText);
@@ -355,9 +633,14 @@ public final class CalculatorInputModel {
             return;
         }
 
+        if (isExponentSignContext()) {
+            previewText = "";
+            return;
+        }
+
         while (true) {
             try {
-                previewText = NumberFormatter.format(engine.evaluate(candidate));
+                previewText = NumberFormatter.format(engine.evaluate(candidate, angleMode));
                 return;
             } catch (CalculationException ignored) {
                 // An expression that ends mid-entry is expected while typing.
@@ -369,12 +652,111 @@ public final class CalculatorInputModel {
             }
 
             char last = candidate.charAt(candidate.length() - 1);
-            if (isOperator(last) || last == DECIMAL || last == OPEN_PARENTHESIS) {
+            if (isOperator(last) || last == DECIMAL || last == OPEN_PARENTHESIS
+                    || last == POWER || last == FACTORIAL || last == PERCENT) {
                 candidate = candidate.substring(0, candidate.length() - 1);
             } else {
                 previewText = "";
                 return;
             }
+        }
+    }
+
+    private void appendMultiplicationIfNeeded() {
+        if (expression.isEmpty()) {
+            return;
+        }
+        if (lastChar() == DECIMAL) {
+            expression = expression + "0";
+        }
+        if (isValueEnd(lastChar())) {
+            expression = expression + MULTIPLY;
+        }
+    }
+
+    private void normalizeTrailingDecimal() {
+        if (lastChar() == DECIMAL) {
+            expression = expression + "0";
+        }
+    }
+
+    private boolean canEndValue() {
+        char last = lastChar();
+        return isValueEnd(last) && last != FACTORIAL;
+    }
+
+    private String removeTrailingToken(String value) {
+        for (String name : FUNCTION_NAMES) {
+            String token = name + OPEN_PARENTHESIS;
+            if (value.endsWith(token)) {
+                return value.substring(0, value.length() - token.length());
+            }
+        }
+        return value.substring(0, value.length() - 1);
+    }
+
+    private boolean isExponentSignContext() {
+        String marker = String.valueOf(EXPONENT);
+        return expression.endsWith(marker)
+                || expression.endsWith(marker + ADD)
+                || expression.endsWith(marker + SUBTRACT)
+                || expression.endsWith(marker + '-');
+    }
+
+    private boolean isInsideExponent() {
+        int exponentIndex = expression.lastIndexOf(EXPONENT);
+        if (exponentIndex < 0) {
+            return false;
+        }
+        for (int i = exponentIndex + 1; i < expression.length(); i++) {
+            char current = expression.charAt(i);
+            boolean exponentSign = i == exponentIndex + 1 && (isMinus(current) || current == ADD);
+            if (isOperator(current) && !exponentSign) {
+                return false;
+            }
+            if (current == OPEN_PARENTHESIS || current == CLOSE_PARENTHESIS
+                    || current == PERCENT || current == FACTORIAL
+                    || current == PI || current == EULER || current == POWER) {
+                return false;
+            }
+        }
+        return exponentIndex > 0
+                && (isDigit(expression.charAt(exponentIndex - 1))
+                || expression.charAt(exponentIndex - 1) == DECIMAL);
+    }
+
+    private void toggleExponentSign() {
+        int exponentIndex = expression.lastIndexOf(EXPONENT);
+        int signIndex = exponentIndex + 1;
+        if (signIndex < expression.length()) {
+            char current = expression.charAt(signIndex);
+            if (isMinus(current)) {
+                expression = expression.substring(0, signIndex) + expression.substring(signIndex + 1);
+                return;
+            }
+            if (current == ADD) {
+                expression = expression.substring(0, signIndex) + SUBTRACT
+                        + expression.substring(signIndex + 1);
+                return;
+            }
+        }
+        expression = expression.substring(0, signIndex) + SUBTRACT + expression.substring(signIndex);
+    }
+
+    private void toggleTrailingConstantSign() {
+        int constantIndex = expression.length() - 1;
+        if (constantIndex > 0 && isUnaryMinusAt(constantIndex - 1)) {
+            expression = expression.substring(0, constantIndex - 1) + expression.substring(constantIndex);
+            return;
+        }
+        if (constantIndex == 0) {
+            expression = SUBTRACT + expression;
+            return;
+        }
+        char before = expression.charAt(constantIndex - 1);
+        if (isOperator(before) || before == OPEN_PARENTHESIS) {
+            expression = expression.substring(0, constantIndex) + SUBTRACT
+                    + expression.substring(constantIndex);
         }
     }
 
@@ -395,7 +777,7 @@ public final class CalculatorInputModel {
         }
 
         char before = expression.charAt(numberStart - 1);
-        if (isOperator(before) || before == OPEN_PARENTHESIS) {
+        if (isOperator(before) || before == OPEN_PARENTHESIS || before == POWER) {
             expression = expression.substring(0, numberStart)
                     + OPEN_PARENTHESIS
                     + SUBTRACT
@@ -462,7 +844,20 @@ public final class CalculatorInputModel {
             return true;
         }
         char previous = expression.charAt(index - 1);
-        return isOperator(previous) || previous == OPEN_PARENTHESIS;
+        return isOperator(previous) || previous == OPEN_PARENTHESIS || previous == POWER;
+    }
+
+    private int openParenthesisCount() {
+        int count = 0;
+        for (int i = 0; i < expression.length(); i++) {
+            char current = expression.charAt(i);
+            if (current == OPEN_PARENTHESIS) {
+                count++;
+            } else if (current == CLOSE_PARENTHESIS && count > 0) {
+                count--;
+            }
+        }
+        return count;
     }
 
     private void reset() {
@@ -517,6 +912,13 @@ public final class CalculatorInputModel {
         return plain;
     }
 
+    private static String toExpressionOperand(BigDecimal value) {
+        String number = toExpressionNumber(value);
+        return value.signum() < 0
+                ? OPEN_PARENTHESIS + number + CLOSE_PARENTHESIS
+                : number;
+    }
+
     private static BigDecimal parseLastValue(String value) {
         if (value == null || value.isEmpty()) {
             return null;
@@ -544,6 +946,24 @@ public final class CalculatorInputModel {
             default:
                 return 0;
         }
+    }
+
+    private static boolean isFunctionName(String name) {
+        for (String function : FUNCTION_NAMES) {
+            if (function.equals(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean isValueEnd(char value) {
+        return isDigit(value) || value == DECIMAL || value == CLOSE_PARENTHESIS
+                || value == PERCENT || value == FACTORIAL || value == PI || value == EULER;
+    }
+
+    private static boolean isMinus(char value) {
+        return value == SUBTRACT || value == '-';
     }
 
     private static boolean isOperator(char value) {

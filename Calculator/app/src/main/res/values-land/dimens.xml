@@ -9,4 +9,5 @@
     <dimen name="key_text_size_operator">22sp</dimen>
     <dimen name="expression_text_size">22sp</dimen>
     <dimen name="result_text_size">34sp</dimen>
+    <dimen name="result_height">44dp</dimen>
 </resources>

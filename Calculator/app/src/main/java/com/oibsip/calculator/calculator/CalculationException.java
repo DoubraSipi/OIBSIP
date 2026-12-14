@@ -13,7 +13,12 @@ public class CalculationException extends Exception {
         INVALID_NUMBER,
         DIVIDE_BY_ZERO,
         OVERFLOW,
-        UNSUPPORTED_EXPRESSION
+        UNSUPPORTED_EXPRESSION,
+        DOMAIN_ERROR,
+        INVALID_FACTORIAL,
+        UNKNOWN_FUNCTION,
+        INVALID_EXPONENT,
+        PRECISION_ERROR
     }
 
     private final Reason reason;

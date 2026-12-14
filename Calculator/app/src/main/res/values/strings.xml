@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Calculator</string>
+    <string name="app_name">CalcNow</string>
+    <string name="app_tagline">Calculate. Simply. Instantly.</string>
 
     <string name="result_placeholder">0</string>
 
     <string name="error_divide_by_zero">Cannot divide by zero</string>
     <string name="error_number_too_large">Number is too large</string>
     <string name="error_invalid_expression">Invalid expression</string>
+    <string name="error_domain">Invalid input for this function</string>
+    <string name="error_factorial">Factorial needs a non-negative integer</string>
+    <string name="error_unknown_function">Unknown function</string>
+    <string name="error_invalid_exponent">Invalid exponent</string>
+    <string name="error_precision">Result is not a valid number</string>
 
     <string name="history_title">History</string>
     <string name="history_empty_title">No calculations yet</string>
@@ -18,7 +24,7 @@
 
     <string name="settings_title">Settings</string>
     <string name="settings_appearance">Appearance</string>
-    <string name="settings_appearance_subtitle">Choose how the calculator looks.</string>
+    <string name="settings_appearance_subtitle">Choose how CalcNow looks.</string>
     <string name="theme_system">System default</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
@@ -54,4 +60,53 @@
     <string name="key_7">7</string>
     <string name="key_8">8</string>
     <string name="key_9">9</string>
+
+    <string name="key_deg">DEG</string>
+    <string name="key_rad">RAD</string>
+    <string name="key_inv">INV</string>
+    <string name="key_sci">SCI</string>
+    <string name="key_sin">sin</string>
+    <string name="key_cos">cos</string>
+    <string name="key_tan">tan</string>
+    <string name="key_asin">asin</string>
+    <string name="key_acos">acos</string>
+    <string name="key_atan">atan</string>
+    <string name="key_sqrt">√</string>
+    <string name="key_square">x²</string>
+    <string name="key_power">x^y</string>
+    <string name="key_log">log</string>
+    <string name="key_ln">ln</string>
+    <string name="key_pi">π</string>
+    <string name="key_euler">e</string>
+    <string name="key_exp">EXP</string>
+    <string name="key_reciprocal">1/x</string>
+    <string name="key_open_parenthesis">(</string>
+    <string name="key_close_parenthesis">)</string>
+    <string name="key_factorial">!</string>
+
+    <string name="switch_to_basic">Switch to basic mode</string>
+    <string name="switch_to_scientific">Switch to scientific mode</string>
+    <string name="angle_mode_degrees">Angle mode degrees, tap to switch to radians</string>
+    <string name="angle_mode_radians">Angle mode radians, tap to switch to degrees</string>
+    <string name="inverse_functions_off">Use inverse functions</string>
+    <string name="inverse_functions_on">Use direct functions</string>
+
+    <string name="cd_sine">Sine</string>
+    <string name="cd_cosine">Cosine</string>
+    <string name="cd_tangent">Tangent</string>
+    <string name="cd_arcsine">Inverse sine</string>
+    <string name="cd_arccosine">Inverse cosine</string>
+    <string name="cd_arctangent">Inverse tangent</string>
+    <string name="cd_square_root">Square root</string>
+    <string name="cd_square">Square</string>
+    <string name="cd_power">Power</string>
+    <string name="cd_log">Base ten logarithm</string>
+    <string name="cd_ln">Natural logarithm</string>
+    <string name="cd_pi">Pi</string>
+    <string name="cd_euler">Euler number</string>
+    <string name="cd_exp">Scientific notation</string>
+    <string name="cd_reciprocal">Reciprocal</string>
+    <string name="cd_open_parenthesis">Open parenthesis</string>
+    <string name="cd_close_parenthesis">Close parenthesis</string>
+    <string name="cd_factorial">Factorial</string>
 </resources>

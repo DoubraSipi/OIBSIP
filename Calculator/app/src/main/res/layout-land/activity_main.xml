@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/rootLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:baselineAligned="false"
     android:orientation="horizontal"
-    android:padding="@dimen/screen_padding">
+    android:padding="@dimen/screen_padding"
+    tools:ignore="InconsistentLayout">
 
     <LinearLayout
         android:layout_width="0dp"
@@ -22,15 +24,32 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/appTitle"
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="@string/app_name"
-                android:textColor="@color/text_primary"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/appTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textColor="@color/text_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/appTagline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/app_tagline"
+                    android:textColor="@color/primary"
+                    android:textSize="11sp" />
+            </LinearLayout>
 
             <ImageButton
                 android:id="@+id/buttonHistory"
@@ -66,210 +85,356 @@
             app:strokeColor="@color/outline"
             app:strokeWidth="1dp">
 
-            <LinearLayout
+            <ScrollView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:gravity="bottom"
-                android:orientation="vertical"
-                android:padding="@dimen/display_padding">
+                android:fillViewport="true"
+                android:overScrollMode="never"
+                android:scrollbars="none">
 
-                <HorizontalScrollView
-                    android:id="@+id/expressionScroll"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fillViewport="true"
-                    android:overScrollMode="never"
-                    android:scrollbars="none">
+                    android:orientation="vertical"
+                    android:padding="@dimen/display_padding">
 
-                    <TextView
-                        android:id="@+id/textExpression"
-                        android:layout_width="wrap_content"
+                    <Space
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <HorizontalScrollView
+                        android:id="@+id/expressionScroll"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fillViewport="true"
+                        android:overScrollMode="never"
+                        android:scrollbars="none">
+
+                        <TextView
+                            android:id="@+id/textExpression"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="end"
+                            android:gravity="end"
+                            android:maxLines="3"
+                            android:text=""
+                            android:textColor="@color/text_secondary"
+                            android:textIsSelectable="true"
+                            android:textSize="@dimen/expression_text_size" />
+                    </HorizontalScrollView>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/textResult"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/result_height"
+                        android:layout_marginTop="8dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:ellipsize="end"
+                        android:gravity="end|bottom"
+                        android:maxLines="1"
+                        android:text="@string/result_placeholder"
+                        android:textColor="@color/text_primary"
+                        android:textSize="@dimen/result_text_size"
+                        android:textStyle="bold"
+                        app:autoSizeMaxTextSize="@dimen/result_text_size"
+                        app:autoSizeMinTextSize="18sp"
+                        app:autoSizeStepGranularity="2sp"
+                        app:autoSizeTextType="uniform" />
+
+                    <ImageButton
+                        android:id="@+id/buttonBackspace"
+                        android:layout_width="@dimen/header_icon_size"
+                        android:layout_height="@dimen/header_icon_size"
                         android:layout_gravity="end"
-                        android:gravity="end"
-                        android:maxLines="3"
-                        android:text=""
-                        android:textColor="@color/text_secondary"
-                        android:textIsSelectable="true"
-                        android:textSize="@dimen/expression_text_size" />
-                </HorizontalScrollView>
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/textResult"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:accessibilityLiveRegion="polite"
-                    android:ellipsize="end"
-                    android:gravity="end"
-                    android:maxLines="1"
-                    android:text="@string/result_placeholder"
-                    android:textColor="@color/text_primary"
-                    android:textSize="@dimen/result_text_size"
-                    android:textStyle="bold"
-                    app:autoSizeMaxTextSize="@dimen/result_text_size"
-                    app:autoSizeMinTextSize="18sp"
-                    app:autoSizeStepGranularity="2sp"
-                    app:autoSizeTextType="uniform" />
-
-                <ImageButton
-                    android:id="@+id/buttonBackspace"
-                    android:layout_width="@dimen/header_icon_size"
-                    android:layout_height="@dimen/header_icon_size"
-                    android:layout_gravity="end"
-                    android:layout_marginTop="4dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/delete"
-                    android:padding="12dp"
-                    android:src="@drawable/ic_backspace"
-                    app:tint="@color/primary" />
-            </LinearLayout>
+                        android:layout_marginTop="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/delete"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_backspace"
+                        app:tint="@color/primary" />
+                </LinearLayout>
+            </ScrollView>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 
     <GridLayout
-        android:id="@+id/keypadGrid"
+        android:id="@+id/scientificKeypad"
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="1.1"
         android:alignmentMode="alignMargins"
-        android:columnCount="4"
-        android:rowCount="5"
+        android:columnCount="6"
+        android:rowCount="6"
         android:useDefaultMargins="false">
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonClear"
-            style="@style/Widget.Calculator.KeypadButton.Action"
+            android:id="@+id/buttonAngleMode"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Toggle"
             android:layout_row="0"
             android:layout_column="0"
+            android:contentDescription="@string/angle_mode_degrees"
+            android:text="@string/key_deg" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonInv"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Toggle"
+            android:layout_row="0"
+            android:layout_column="1"
+            android:contentDescription="@string/inverse_functions_off"
+            android:text="@string/key_inv" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonOpenParenthesis"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="0"
+            android:layout_column="2"
+            android:contentDescription="@string/cd_open_parenthesis"
+            android:text="@string/key_open_parenthesis" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonCloseParenthesis"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="0"
+            android:layout_column="3"
+            android:contentDescription="@string/cd_close_parenthesis"
+            android:text="@string/key_close_parenthesis" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonFactorial"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="0"
+            android:layout_column="4"
+            android:contentDescription="@string/cd_factorial"
+            android:text="@string/key_factorial" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonClearScientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="0"
+            android:layout_column="5"
             android:text="@string/key_clear" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonPlusMinus"
-            style="@style/Widget.Calculator.KeypadButton.Action"
-            android:layout_row="0"
-            android:layout_column="1"
-            android:text="@string/key_plus_minus" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonPercent"
-            style="@style/Widget.Calculator.KeypadButton.Action"
-            android:layout_row="0"
-            android:layout_column="2"
-            android:text="@string/key_percent" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonDivide"
-            style="@style/Widget.Calculator.KeypadButton.Operator"
-            android:layout_row="0"
-            android:layout_column="3"
-            android:text="@string/key_divide" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/button7"
-            style="@style/Widget.Calculator.KeypadButton"
+            android:id="@+id/buttonSin"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
             android:layout_row="1"
+            android:layout_column="0"
+            android:contentDescription="@string/cd_sine"
+            android:text="@string/key_sin" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonCos"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="1"
+            android:layout_column="1"
+            android:contentDescription="@string/cd_cosine"
+            android:text="@string/key_cos" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonTan"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="1"
+            android:layout_column="2"
+            android:contentDescription="@string/cd_tangent"
+            android:text="@string/key_tan" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonPi"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="1"
+            android:layout_column="3"
+            android:contentDescription="@string/cd_pi"
+            android:text="@string/key_pi" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonEuler"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="1"
+            android:layout_column="4"
+            android:contentDescription="@string/cd_euler"
+            android:text="@string/key_euler" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonExp"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="1"
+            android:layout_column="5"
+            android:contentDescription="@string/cd_exp"
+            android:text="@string/key_exp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonSqrt"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="2"
+            android:layout_column="0"
+            android:contentDescription="@string/cd_square_root"
+            android:text="@string/key_sqrt" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonSquare"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="2"
+            android:layout_column="1"
+            android:contentDescription="@string/cd_square"
+            android:text="@string/key_square" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonPower"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="2"
+            android:layout_column="2"
+            android:contentDescription="@string/cd_power"
+            android:text="@string/key_power" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonLog"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="2"
+            android:layout_column="3"
+            android:contentDescription="@string/cd_log"
+            android:text="@string/key_log" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonLn"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="2"
+            android:layout_column="4"
+            android:contentDescription="@string/cd_ln"
+            android:text="@string/key_ln" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonReciprocal"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="2"
+            android:layout_column="5"
+            android:contentDescription="@string/cd_reciprocal"
+            android:text="@string/key_reciprocal" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button7Scientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific"
+            android:layout_row="3"
             android:layout_column="0"
             android:text="@string/key_7" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/button8"
-            style="@style/Widget.Calculator.KeypadButton"
-            android:layout_row="1"
+            android:id="@+id/button8Scientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific"
+            android:layout_row="3"
             android:layout_column="1"
             android:text="@string/key_8" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/button9"
-            style="@style/Widget.Calculator.KeypadButton"
-            android:layout_row="1"
+            android:id="@+id/button9Scientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific"
+            android:layout_row="3"
             android:layout_column="2"
             android:text="@string/key_9" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonMultiply"
-            style="@style/Widget.Calculator.KeypadButton.Operator"
-            android:layout_row="1"
+            android:id="@+id/buttonDivideScientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Operator"
+            android:layout_row="3"
             android:layout_column="3"
+            android:text="@string/key_divide" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonMultiplyScientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Operator"
+            android:layout_row="3"
+            android:layout_column="4"
             android:text="@string/key_multiply" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/button4"
-            style="@style/Widget.Calculator.KeypadButton"
-            android:layout_row="2"
+            android:id="@+id/buttonSubtractScientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Operator"
+            android:layout_row="3"
+            android:layout_column="5"
+            android:text="@string/key_subtract" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button4Scientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific"
+            android:layout_row="4"
             android:layout_column="0"
             android:text="@string/key_4" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/button5"
-            style="@style/Widget.Calculator.KeypadButton"
-            android:layout_row="2"
+            android:id="@+id/button5Scientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific"
+            android:layout_row="4"
             android:layout_column="1"
             android:text="@string/key_5" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/button6"
-            style="@style/Widget.Calculator.KeypadButton"
-            android:layout_row="2"
+            android:id="@+id/button6Scientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific"
+            android:layout_row="4"
             android:layout_column="2"
             android:text="@string/key_6" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonSubtract"
-            style="@style/Widget.Calculator.KeypadButton.Operator"
-            android:layout_row="2"
-            android:layout_column="3"
-            android:text="@string/key_subtract" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/button1"
-            style="@style/Widget.Calculator.KeypadButton"
-            android:layout_row="3"
-            android:layout_column="0"
-            android:text="@string/key_1" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/button2"
-            style="@style/Widget.Calculator.KeypadButton"
-            android:layout_row="3"
-            android:layout_column="1"
-            android:text="@string/key_2" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/button3"
-            style="@style/Widget.Calculator.KeypadButton"
-            android:layout_row="3"
-            android:layout_column="2"
-            android:text="@string/key_3" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonAdd"
-            style="@style/Widget.Calculator.KeypadButton.Operator"
-            android:layout_row="3"
+            android:id="@+id/buttonAddScientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Operator"
+            android:layout_row="4"
             android:layout_column="3"
             android:text="@string/key_add" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/button0"
-            style="@style/Widget.Calculator.KeypadButton"
+            android:id="@+id/buttonPercentScientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
             android:layout_row="4"
+            android:layout_column="4"
+            android:text="@string/key_percent" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonPlusMinusScientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Action"
+            android:layout_row="4"
+            android:layout_column="5"
+            android:text="@string/key_plus_minus" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button1Scientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific"
+            android:layout_row="5"
             android:layout_column="0"
-            android:layout_columnSpan="2"
-            android:layout_columnWeight="2"
+            android:text="@string/key_1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button2Scientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific"
+            android:layout_row="5"
+            android:layout_column="1"
+            android:text="@string/key_2" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button3Scientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific"
+            android:layout_row="5"
+            android:layout_column="2"
+            android:text="@string/key_3" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button0Scientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific"
+            android:layout_row="5"
+            android:layout_column="3"
             android:text="@string/key_0" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonDecimal"
-            style="@style/Widget.Calculator.KeypadButton"
-            android:layout_row="4"
-            android:layout_column="2"
+            android:id="@+id/buttonDecimalScientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific"
+            android:layout_row="5"
+            android:layout_column="4"
             android:text="@string/key_decimal" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/buttonEquals"
-            style="@style/Widget.Calculator.KeypadButton.Equals"
-            android:layout_row="4"
-            android:layout_column="3"
+            android:id="@+id/buttonEqualsScientific"
+            style="@style/Widget.Calculator.KeypadButton.Scientific.Equals"
+            android:layout_row="5"
+            android:layout_column="5"
             android:text="@string/key_equals" />
 
     </GridLayout>

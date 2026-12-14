@@ -14,10 +14,18 @@ public class PreferencesManager {
 
     private static final String PREFS_NAME = "calculator_preferences";
     static final String KEY_THEME = "theme_mode";
+    static final String KEY_ANGLE_MODE = "angle_mode";
+    static final String KEY_PORTRAIT_SCIENTIFIC_MODE = "portrait_scientific_mode";
 
     public static final String THEME_SYSTEM = "system";
     public static final String THEME_LIGHT = "light";
     public static final String THEME_DARK = "dark";
+
+    public static final String ANGLE_DEG = "deg";
+    public static final String ANGLE_RAD = "rad";
+
+    public static final String MODE_BASIC = "basic";
+    public static final String MODE_SCIENTIFIC = "scientific";
 
     private final PreferenceStore store;
 
@@ -43,6 +51,31 @@ public class PreferencesManager {
             return mode;
         }
         return THEME_SYSTEM;
+    }
+
+    public String getAngleMode() {
+        return normalizeAngleMode(store.getString(KEY_ANGLE_MODE, ANGLE_DEG));
+    }
+
+    public void setAngleMode(String mode) {
+        store.putString(KEY_ANGLE_MODE, normalizeAngleMode(mode));
+    }
+
+    public static String normalizeAngleMode(String mode) {
+        return ANGLE_RAD.equals(mode) ? ANGLE_RAD : ANGLE_DEG;
+    }
+
+    public String getPortraitScientificMode() {
+        return normalizeScientificMode(
+                store.getString(KEY_PORTRAIT_SCIENTIFIC_MODE, MODE_BASIC));
+    }
+
+    public void setPortraitScientificMode(String mode) {
+        store.putString(KEY_PORTRAIT_SCIENTIFIC_MODE, normalizeScientificMode(mode));
+    }
+
+    public static String normalizeScientificMode(String mode) {
+        return MODE_SCIENTIFIC.equals(mode) ? MODE_SCIENTIFIC : MODE_BASIC;
     }
 
     public static void applyTheme(String mode) {

@@ -11,5 +11,13 @@
     <dimen name="key_text_size_operator">26sp</dimen>
     <dimen name="expression_text_size">28sp</dimen>
     <dimen name="result_text_size">44sp</dimen>
+    <dimen name="result_height">60dp</dimen>
     <dimen name="header_icon_size">48dp</dimen>
+    <dimen name="header_toggle_height">48dp</dimen>
+    <dimen name="header_toggle_text_size">11sp</dimen>
+    <dimen name="scientific_key_height">48dp</dimen>
+    <dimen name="scientific_key_margin">2dp</dimen>
+    <dimen name="scientific_key_text_size">16sp</dimen>
+    <dimen name="scientific_key_text_size_operator">18sp</dimen>
+    <dimen name="scientific_key_corner_radius">14dp</dimen>
 </resources>
