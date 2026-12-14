@@ -1,50 +1,63 @@
 # OASIS INFOBYTE Android App Development Internship
 
-This repository contains Android applications developed for the OASIS INFOBYTE Android App Development Internship.
+This repository contains three Android applications developed as practical projects during the **Oasis Infobyte (OIBSIP) Android App Development Internship**.
 
-## Internship Tasks
+Each project is maintained on its own Git branch and includes source code, documentation and a downloadable APK.
 
-| Task | Application | Status |
-|---|---|---|
-| Unit Converter | [Iyexa](UnitConverter/) | Implemented and tested |
-| Calculator | Calculator | Planned |
-| To-Do List App with Login | ToDoApp | Planned |
+## Internship Projects
 
-## 1. Unit Converter: Iyexa
+| Task | Application | Description | Source Code | APK |
+|---|---|---|---|---|
+| Unit Converter | **Iyexa** | Unit, currency, duration and time-zone conversion, multi-target results, saved workspaces and Scan-to-Convert. | [UnitConverter](UnitConverter/) | [Download APK](UnitConverter/releases/Iyexa-v2.0.0-debug.apk) |
+| Productivity App | **ETO** | Organise goals, plans, tasks, notes and progress in one workspace. | [ToDoApp](https://github.com/DoubraSipi/OIBSIP/tree/submission/eto/ToDoApp) | [Download APK](https://github.com/DoubraSipi/OIBSIP/raw/refs/heads/submission/eto/ToDoApp/releases/ETO-v1.0.0-debug.apk) |
+| Calculator | **CalcNow** | Everyday arithmetic and scientific calculator functionality. | [Calculator](https://github.com/DoubraSipi/OIBSIP/tree/submission/calnow/Calculator) | [Download APK](https://github.com/DoubraSipi/OIBSIP/raw/refs/heads/submission/calnow/Calculator/releases/CalcNow-v1.0.0.apk) |
+
+## 1. Iyexa – Unit Converter
 
 Iyexa is a native Android application built with Java and XML. It supports unit, currency, duration and time-zone conversion, multi-target results, saved workspaces and on-device Scan-to-Convert.
 
-See [UnitConverter/README.md](UnitConverter/README.md) for features, technical details, build instructions, privacy information and verification results.
+- **Branch:** `main`
+- **Project:** [UnitConverter](UnitConverter/)
+- **Documentation:** [UnitConverter/README.md](UnitConverter/README.md)
+- **APK:** [Iyexa v2.0.0](UnitConverter/releases/Iyexa-v2.0.0-debug.apk)
 
-### Verification
-- 104 JVM tests passed.
-- Zero failures, errors or skipped tests.
-- Debug APK builds successfully.
-- Installed and exercised on a physical Android phone.
+## 2. ETO – Productivity App
 
-## 2. Calculator
+ETO takes its name from the Yoruba word *Ètò*, meaning plan, arrangement or organisation. It brings goals, plans, tasks, notes and progress together in one productivity workspace.
 
-Planned. Development and verification details will be added when implementation begins.
+- **Branch:** [`submission/eto`](https://github.com/DoubraSipi/OIBSIP/tree/submission/eto)
+- **Project:** [ToDoApp](https://github.com/DoubraSipi/OIBSIP/tree/submission/eto/ToDoApp)
+- **APK:** [ETO v1.0.0](https://github.com/DoubraSipi/OIBSIP/raw/refs/heads/submission/eto/ToDoApp/releases/ETO-v1.0.0-debug.apk)
 
-## 3. To-Do List App with Login
+The project built successfully and its Gradle unit-test task was run. It has not been physically tested on a device.
 
-Planned. Development and verification details will be added when implementation begins.
+## 3. CalcNow – Calculator
+
+CalcNow combines everyday arithmetic with scientific calculator functionality.
+
+- **Branch:** [`submission/calnow`](https://github.com/DoubraSipi/OIBSIP/tree/submission/calnow)
+- **Project:** [Calculator](https://github.com/DoubraSipi/OIBSIP/tree/submission/calnow/Calculator)
+- **APK:** [CalcNow v1.0.0](https://github.com/DoubraSipi/OIBSIP/raw/refs/heads/submission/calnow/Calculator/releases/CalcNow-v1.0.0.apk)
+
+The project passed 109 JVM unit tests, and lint reported zero errors and six warnings. It has not been physically tested on a device.
+
+## Development and Learning
+
+These projects involved application planning, interface design, implementation, debugging, testing, build configuration, APK generation and Git/GitHub version control.
+
+A notable part of this experience was carrying out much of the development workflow using an Android smartphone with a Linux development environment.
 
 ## Repository Structure
+
+The repository contains three projects maintained on separate branches.
+
+### main – Iyexa
 
 ```text
 OIBSIP/
 ├── README.md
-├── .gitignore
-├── UnitConverter/
-│   ├── app/
-│   ├── branding/
-│   ├── gradle/
-│   ├── gradlew
-│   ├── build.gradle
-│   ├── settings.gradle
-│   └── README.md
-
-```
-
-The Calculator and To-Do List tasks will be added as separate project folders when development begins.
+└── UnitConverter/
+    ├── app/
+    ├── branding/
+    ├── releases/
+    └── README.md
